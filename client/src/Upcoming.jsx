@@ -1,22 +1,31 @@
-import { Heart, Sparkles } from 'lucide-react'
+import { useRef } from 'react'
+import { ArrowUpRight, Heart, Sparkles, X } from 'lucide-react'
 import { webLink } from './draft'
 
-const supportUrl = webLink(import.meta.env.VITE_SUPPORT_URL || 'https://buymeachai.in/apoorv')
+const chaiUrl = webLink(import.meta.env.VITE_SUPPORT_URL || 'https://buymeachai.in/apoorv')
+const coffeeUrl = 'https://buymeacoffee.com/apoorvjadhav'
 
-function Upcoming({ icon: Icon, className, children }) {
-  return <button type="button" className={'upcoming ' + className} disabled title="Coming soon">
-    <Icon aria-hidden="true" />{children}
-    <small><span>Coming </span>soon</small>
-  </button>
+function SupportLink({ href, region, children }) {
+  return <a className="support-link" href={href} target="_blank" rel="noopener noreferrer">
+    <span>{region}<strong>{children}</strong></span>
+    <ArrowUpRight aria-hidden="true" />
+  </a>
 }
 
 export function SupportButton() {
-  if (supportUrl?.startsWith('https://')) {
-    return <a className="upcoming support" href={supportUrl} target="_blank" rel="noopener noreferrer">
+  const dialog = useRef(null)
+  return <>
+    <button type="button" className="support" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
       <Heart aria-hidden="true" />Support me
-    </a>
-  }
-  return <Upcoming icon={Heart} className="support">Support me</Upcoming>
+    </button>
+    <dialog ref={dialog} className="auth" aria-labelledby="support-title">
+      <button type="button" className="tool close" aria-label="Close" onClick={() => dialog.current.close()}><X /></button>
+      <h2 id="support-title">Support InkMyCV</h2>
+      <p>InkMyCV is free to use. If it helped you, you can thank Apoorv with a chai or coffee.</p>
+      {chaiUrl?.startsWith('https://') && <SupportLink href={chaiUrl} region="India">Buy Me a Chai</SupportLink>}
+      <SupportLink href={coffeeUrl} region="International">Buy Me a Coffee</SupportLink>
+    </dialog>
+  </>
 }
 
 export function ReviewButton({ onClick, disabled, onLogin }) {

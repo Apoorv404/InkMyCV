@@ -93,4 +93,4 @@ Deleting your account removes your account and saved résumé from the active da
 
 ## Support InkMyCV
 
-InkMyCV is free to use. If it helped you, you can [buy Apoorv a chai](https://buymeachai.in/apoorv).
+InkMyCV is free to use. If it helped you, you can [buy Apoorv a chai](https://buymeachai.in/apoorv) in India or [buy him a coffee](https://buymeacoffee.com/apoorvjadhav) internationally.
