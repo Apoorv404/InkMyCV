@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { request } from './account'
-import { ArrowRight, CloudCheck, Download, FilePenLine, Gauge, Github, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { ArrowRight, CloudCheck, Download, FilePenLine, FileUp, Gauge, Github, SlidersHorizontal, Sparkles } from 'lucide-react'
 import AccountMenu from './AccountMenu'
 import { SupportButton } from './Upcoming'
 
@@ -69,7 +69,7 @@ function SamplePage() {
   </div>
 }
 
-export default function Landing({ children, start, account, leaving, onLogout, onDelete, openAuth }) {
+export default function Landing({ children, start, importResume, account, leaving, onLogout, onDelete, openAuth }) {
   const loggedIn = Boolean(account)
   return <div className="landing" inert={leaving}>
     <header>
@@ -96,6 +96,7 @@ export default function Landing({ children, start, account, leaving, onLogout, o
             </button>
             {!loggedIn && <button className="guest-action" onClick={start}>Continue as guest</button>}
           </div>
+          <button className="link import-start" onClick={importResume}><FileUp />Import résumé from PDF or DOCX</button>
           {!loggedIn && <small>Guest drafts stay in this browser. Sign up to save across devices.</small>}
           <LandingStats />
         </div>

@@ -66,6 +66,33 @@ async function fixture(t, makePdf, review = null) {
 
 const credentials = { email: 'isha@example.com', password: 'fictional-password-123' }
 
+test('import accepts only consented, filtered lines for the current account and never saves them', async t => {
+  let calls = 0
+  const lines = ['Experience', 'Built a widget.']
+  const call = await fixture(t, undefined, async (data, signal, operation) => {
+    calls++
+    assert.equal(operation, 'import')
+    assert.deepEqual(data, lines)
+    return { labels: calls === 1 ? ['experience', 'bullet'] : ['experience', 'new fact'], private: 'unexpected' }
+  })
+  const { account, cookie } = await call('signup', credentials)
+  const body = { accountId: account.id, version: 0, scope: 'import', lines }
+  await call('import', body, '', 401)
+  await call('import', { ...body, accountId: 'other' }, cookie, 403)
+  await call('import', { ...body, version: 1 }, cookie, 409)
+  await call('import', { ...body, scope: 'resume' }, cookie, 400)
+  for (const text of ['me@example.com', 'github.com/example', 'Call +91 1234567890', '', 'a'.repeat(16000)]) {
+    await call('import', { ...body, lines: [text] }, cookie, 400)
+  }
+  assert.equal(calls, 0)
+  const result = await call('import', body, cookie)
+  assert.deepEqual(result.labels, ['experience', 'bullet'])
+  assert.ok(!('private' in result))
+  await call('import', body, cookie, 503)
+  assert.equal(calls, 2)
+  assert.equal((await call('session', undefined, cookie)).resume, null)
+})
+
 test('whole reviews require fresh consent, use saved visible sections and never save suggestions', async t => {
   const requests = []
   const call = await fixture(t, undefined, async sections => {
@@ -156,6 +183,7 @@ test('weak or missing application focus leaves the rest of the review intact', a
 
 test('review is off without a configured service', async t => {
   const call = await fixture(t)
+  await call('import', {}, '', 503)
   await call('review', {}, '', 503)
 })
 

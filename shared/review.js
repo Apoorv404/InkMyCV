@@ -16,7 +16,7 @@ function contactText(value) {
   return value.normalize('NFKC').replace(/\p{Cf}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim()
 }
 
-function containsContact(text, fields) {
+export function containsContact(text, fields = []) {
   const normalized = contactText(text)
   const withoutYears = normalized.replace(/\b(?:19|20)\d\d\s*[-–—]\s*(?:19|20)\d\d\b/g, '')
   const withoutDegrees = normalized.replace(/\b[bm]\.(?:tech|sc|com|eng|ed|arch)\b/g, '')
@@ -27,9 +27,12 @@ function containsContact(text, fields) {
   return fields.some(field => normalized.includes(field))
 }
 
+export function contactFields({ name, location, phone, email }) {
+  return [name, location, phone, email].map(contactText).filter(Boolean)
+}
+
 export function reviewSections(draft) {
-  const { name, location, phone, email } = draft.contact
-  const fields = [name, location, phone, email].map(contactText).filter(Boolean)
+  const fields = contactFields(draft.contact)
   const clean = value => value?.trim() && !containsContact(value, fields) ? value : ''
   const sections = []
   const seen = new Set()

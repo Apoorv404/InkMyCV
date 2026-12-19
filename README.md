@@ -17,6 +17,14 @@ Sign in for a live [ATS Readiness Score](#ats-readiness-score) as you write. Whe
 - **Links** — Make social profiles, projects, certificates and awards clickable in your résumé.
 - **Appearance** — Choose from five résumé fonts and switch between light and dark editor themes.
 
+## Import an existing résumé
+
+Choose **Import résumé** on the home page or in the editor. Pick or drop a text-based PDF (up to 15 pages) or DOCX up to 5 MB. InkMyCV reads the file in your browser and uses its own layout. It doesn’t perform OCR. Multi-column layouts, tables and unusual headings can mix up entries. Expand each section to check it against **Compare extracted text**, especially dates, links and bullets.
+
+Guests can complete the entire import locally. When AI is available, signed-in users can choose **Organise with AI**, deselect private lines and select **Send to Groq**. The model suggests how to group lines. Compare the local and assisted results before choosing one. No AI request is needed to import.
+
+Only the final **Import & edit** or **Replace résumé** action changes the draft. Replacing also removes hidden sections. You can download the previous data as JSON for reference before confirming. Keep that file private. The importer accepts PDF and DOCX only.
+
 ## Guest mode and accounts
 
 | | Guest | Signed in |
@@ -81,7 +89,7 @@ An **InkMyCV tip** is read-only guidance generated locally. **No verified edit**
 
 ### Availability and limits
 
-Each server process allows up to five reviews per account every 15 minutes. Groq also applies its own limits. If you reach a limit, wait before trying again. InkMyCV never automatically retries a quota error or switches to a paid provider.
+AI review and import assistance share a limit of five requests per account every 15 minutes on each server process. Groq also applies its own limits. If you reach a limit, wait before trying again. InkMyCV never automatically retries a quota error or switches to a paid provider.
 
 The filtered review request must fit within 16,000 characters, including formatting and identifiers. If it’s too long, shorten the text or hide a section, wait for autosave and check the preview again. Editing, ATS scoring and PDF export still work when AI review is unavailable.
 

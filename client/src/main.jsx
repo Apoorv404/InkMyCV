@@ -16,6 +16,7 @@ function App() {
   const [leaving, setLeaving] = useState(false)
   const [logoutError, setLogoutError] = useState('')
   const [editing, setEditing] = useState(false)
+  const [startImport, setStartImport] = useState(false)
   const [authMode, setAuthMode] = useState(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleted, setDeleted] = useState(false)
@@ -32,7 +33,8 @@ function App() {
     setAppearanceSaved(saveAppearance(next))
   }
 
-  function show(next, editor) {
+  function show(next, editor, importing = false) {
+    setStartImport(importing)
     setConfirmDelete(false)
     setDeleted(false)
     setLogoutError('')
@@ -57,12 +59,12 @@ function App() {
     }
   }
 
-  async function restore() {
+  async function restore(importing = false) {
     setUser(null)
     setLoadError('')
     try {
       const current = await session()
-      show(current, Boolean(current.account) || location.hash === '#builder')
+      show(current, Boolean(current.account) || location.hash === '#builder' || importing, importing)
     } catch (error) {
       setLoadError(error.message)
     }
@@ -83,7 +85,7 @@ function App() {
     {brand}
     {loadError ? <>
       <p role="alert">{loadError}</p>
-      <button className="primary" onClick={restore}>Retry</button>
+      <button className="primary" onClick={() => restore()}>Retry</button>
       <button className="link" onClick={() => show({ account: null }, true)}>Continue as guest</button>
     </> : <p>Opening InkMyCV…</p>}
   </div>
@@ -95,13 +97,14 @@ function App() {
     </div>}
     {logoutError && <div role="alert" className="notice">{logoutError}</div>}
     {!appearanceSaved && <div role="alert" className="notice">Appearance settings could not be saved.</div>}
-    {editing ? <Workspace key={user.account?.id || 'guest'} user={user} appearance={appearance}
+    {editing ? <Workspace key={user.account?.id || 'guest'} user={user} appearance={appearance} startImport={startImport}
       updateAppearance={updateAppearance} openAuth={setAuthMode}
       leaving={leaving} onLogout={logOut} onDelete={() => setConfirmDelete(true)}
       onHome={() => show({ account: user.account }, false)}>
       {brand}{theme}
     </Workspace> : <Landing account={user.account} leaving={leaving} onLogout={logOut} openAuth={setAuthMode}
-      onDelete={() => setConfirmDelete(true)} start={() => user.account ? restore() : show({ account: null }, true)}>
+      onDelete={() => setConfirmDelete(true)} start={() => user.account ? restore() : show({ account: null }, true)}
+      importResume={() => user.account ? restore(true) : show({ account: null }, true, true)}>
       {brand}{theme}
     </Landing>}
     {authMode && <Auth mode={authMode} setMode={setAuthMode} onLogin={next => show(next, true)} />}

@@ -44,12 +44,41 @@ class ReviewTests(unittest.IsolatedAsyncioTestCase):
             self.calls.append(json.loads(request.content))
             text = json.dumps({"overview": self.overview, "applicationFocus": self.focus,
                                "priorities": self.priorities, "suggestions": self.items})
+            if self.calls[-1]["response_format"]["json_schema"]["name"] == "resume_import":
+                text = json.dumps({"labels": self.labels})
             return httpx.Response(self.status, request=request, json={
                 "choices": [{"finish_reason": self.finish, "message": {"content": text}}],
             })
 
         original = httpx.AsyncClient.send
         self.enterContext(patch.object(httpx.AsyncClient, "send", send))
+
+    async def test_import_only_returns_line_roles(self):
+        self.labels = ["experience", "position"]
+        body = {"lines": ["Experience", "Developer"]}
+        response = await self.client.post("/import", json=body)
+        self.assertEqual(response.json(), {"labels": self.labels})
+        payload, = self.calls
+        self.assertEqual(json.loads(payload["messages"][1]["content"]), body["lines"])
+        self.assertEqual(payload["model"], "openai/gpt-oss-120b")
+        for self.labels in [["entry"], ["entry", "made up"]]:
+            response = await self.client.post("/import", json=body)
+            self.assertEqual(response.status_code, 502)
+            self.assertNotIn("made up", response.text)
+
+    async def test_import_requires_service_credentials_and_free_plan_and_never_retries(self):
+        body = {"lines": ["Experience"]}
+        response = await self.client.post("/import", json=body, headers={"Authorization": ""})
+        self.assertEqual(response.status_code, 401)
+        with patch.dict(os.environ, {"INKMYCV_GROQ_FREE_CONFIRMED": "0"}):
+            self.assertEqual((await self.client.post("/import", json=body)).status_code, 503)
+        for line in ["Email me@example.com", "Call 1234567890", "https://example.org"]:
+            self.assertEqual((await self.client.post("/import", json={"lines": [line]})).status_code, 422)
+        self.assertFalse(self.calls)
+        self.labels = []
+        self.status = 429
+        self.assertEqual((await self.client.post("/import", json=body)).status_code, 429)
+        self.assertEqual(len(self.calls), 1)
 
     async def test_minimal_payload_and_id_mapping(self):
         response = await self.client.post("/review", json=self.body)

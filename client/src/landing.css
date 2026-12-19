@@ -139,7 +139,7 @@
 .auth::backdrop { background: #081b2c75; backdrop-filter: blur(5px) }
 .auth .close { position: absolute; right: 17px; top: 17px }
 .auth .badge { width: 44px; height: 44px; margin-bottom: 18px }
-.auth h2 { font-size: 25px }
+.auth h2:where([id]) { font-size: 25px }
 .auth p { line-height: 1.55; color: var(--muted); margin: 8px 0 24px }
 .auth form { display: grid; gap: 17px }
 .auth input { height: 44px; font-size: 16px }

@@ -1,0 +1,52 @@
+.import-start { margin: 0 0 10px }
+.account-strip .review { margin-left: auto }
+@media screen and (max-width: 780px) {
+  .account-strip > span { display: none }
+}
+@media screen and (max-width: 900px) {
+  .intro .import-start { margin-inline: auto }
+}
+.auth.import-dialog { width: min(560px, 94%); max-height: 90dvh; overflow-wrap: anywhere }
+.auth.import-dialog[data-layout=true] { width: min(840px, 94%) }
+.import-dialog > h2 { padding-right: 28px; font-size: 23px }
+.import-paper {
+  padding: 5px; max-height: 54dvh; overflow: auto; background: var(--canvas);
+  border: 1px solid var(--border); border-radius: 8px;
+}
+.import-paper .sheet { min-width: 500px }
+.import-dialog p { font-size: 14px; margin: 12px 0 16px }
+.import-dialog p:last-child { margin-bottom: 0 }
+.import-dialog [role=alert] { color: var(--danger) }
+.import-dialog p a { color: var(--green) }
+.import-dialog .link { margin: 0 0 10px }
+.import-dialog input[hidden] { display: none }
+.import-dialog .import-drop {
+  width: 100%; padding: 32px 14px; flex-direction: column; color: var(--green);
+  background: var(--subtle); border: 1px dashed var(--green); border-radius: 14px;
+}
+.import-drop svg { width: 30px; height: 30px; margin-bottom: 6px }
+.import-drop span { font-size: 12px; font-weight: 450; color: var(--muted) }
+.import-preview, .import-lines {
+  border: 1px solid var(--border); border-radius: 12px; line-height: 1.55; font-size: 14px;
+}
+.import-preview > div, .import-preview details > div, .import-preview summary { padding: 10px 14px }
+.import-preview > div { background: var(--subtle); border-radius: 12px 12px 0 0 }
+.import-preview details { border-top: 1px solid var(--border) }
+.import-dialog summary { cursor: pointer; font-weight: 600; color: var(--green) }
+.import-preview summary { display: flex; gap: 8px; align-items: center }
+.import-preview summary::-webkit-details-marker { display: none }
+.import-preview details[open] svg { transform: rotate(90deg) }
+.import-preview summary span { margin-left: auto; font-variant-numeric: tabular-nums }
+.import-original { margin: 15px 0; font-size: 13px }
+.import-original pre { white-space: pre-wrap; font: inherit; line-height: 1.6 }
+.import-replace { border-top: 1px solid var(--border); padding: 8px 0 }
+.import-dialog label { display: flex; gap: 9px; line-height: 1.5; cursor: pointer }
+.import-dialog input[type=checkbox] { flex: none; width: 16px; height: 16px; margin: 2px 0; accent-color: var(--green) }
+.import-lines { padding: 6px; max-height: 42dvh; overflow: auto }
+.import-lines label { padding: 6px; font-weight: 450 }
+.import-lines label:hover { background: var(--subtle) }
+.import-actions, .import-modes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.import-actions { margin-top: 18px; justify-content: space-between }
+.import-actions button, .import-modes button { padding: 10px 12px }
+.import-modes { margin-bottom: 12px }
+.import-modes [aria-pressed=true] { background: var(--tint); color: var(--green) }

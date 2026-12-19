@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CheckCheck, CloudCheck, Download, House, Printer } from 'lucide-react'
+import { CheckCheck, CloudCheck, Download, FileUp, House, Printer } from 'lucide-react'
 import { defaultFont } from '../../shared/fonts.js'
 import { emptyDraft } from '../../shared/draft.js'
 import { resumeFilename } from '../../shared/resumeFilename.js'
@@ -11,10 +11,11 @@ import Editor from './Editor'
 import Preview from './Preview'
 import { ReviewButton, SupportButton } from './Upcoming'
 import ReviewDialog from './ReviewDialog'
+import ImportDialog from './ImportDialog'
 
-export default function Workspace({ user, appearance, updateAppearance, children, openAuth, leaving, onLogout, onHome, onDelete }) {
+export default function Workspace({ user, appearance, updateAppearance, children, openAuth, leaving, onLogout, onHome, onDelete, startImport }) {
   const { account, resume, version } = user
-  // Only an explicitly empty account can import. Never merge defaults or guest data into a saved résumé.
+  // Only an explicitly empty account can copy a guest draft.
   const emptyAccount = account && version === 0 && resume === null
   const [guest] = useState(() => !account || emptyAccount ? savedGuestDraft() : null)
   const [draft, setDraft] = useState(() => {
@@ -30,6 +31,7 @@ export default function Workspace({ user, appearance, updateAppearance, children
   const [error, setError] = useState(null)
   const [download, setDownload] = useState(null)
   const [reviewing, setReviewing] = useState(false)
+  const [importing, setImporting] = useState(startImport)
   const downloading = Boolean(download)
   const [queue] = useState(() => account && autosave(account.id, version, (state, failure) => {
     setStatus(state)
@@ -137,6 +139,7 @@ export default function Workspace({ user, appearance, updateAppearance, children
       </nav>
     </header>
     <div className="account-strip">
+      <button onClick={() => setImporting(true)} disabled={blocked || status === 'failed'}><FileUp />Import résumé</button>
       {!account && <>
         <span>Saved on this browser only</span>
         <button onClick={() => openAuth('login')}>Log in</button>
@@ -145,6 +148,10 @@ export default function Workspace({ user, appearance, updateAppearance, children
         ? <ReviewButton onClick={() => setReviewing(true)} disabled={blocked || status === 'failed'} />
         : <ReviewButton onLogin={!account ? () => openAuth('review-login') : undefined} />}
     </div>
+    {importing && <ImportDialog current={draft} font={font} account={account} version={queue?.savedVersion()}
+      replacing={status === 'saved' || !!resume || (!account && !!guest)}
+      allowAI={account && user.reviewEnabled} close={() => setImporting(false)}
+      apply={next => { edit(next); setImporting(false) }} />}
     {reviewing && <ReviewDialog draft={draft} edit={edit} accountId={account.id}
       version={queue.savedVersion()} saveStatus={status} close={() => setReviewing(false)} />}
     {download && <div className="notice">

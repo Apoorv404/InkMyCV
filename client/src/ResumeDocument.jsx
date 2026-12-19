@@ -25,23 +25,19 @@ function ContactHeader({ contact }) {
 function EducationHeading({ item }) {
   const { startDate, graduationDate } = educationDates(item)
   const dates = item.dates.trim() || [startDate.trim(), graduationDate.trim()].filter(Boolean).join(' – ')
+  const school = item.title.trim()
   const location = item.location?.trim()
   const program = [item.detail.trim(), item.fieldOfStudy?.trim()].filter(Boolean).join(' · ')
   const score = formatScore(item)
   return <div className="education-heading">
-    <div>
-      <b>{item.title}</b>
-      {(program || score) && <div>
-        {program && <em>{program}</em>}
-        {program && score && ' | '}
-        {score && <span>{score}</span>}
-      </div>}
-    </div>
-    {(location || dates) && <div className="education-period">
+    {(school || location) && <div>
+      {school && <b>{school}</b>}
+      {school && location && ' · '}
       {location}
-      {location && dates && ' | '}
-      {dates && <time>{dates}</time>}
     </div>}
+    {dates && <time>{dates}</time>}
+    {program && <em>{program}</em>}
+    {score && <span>{score}</span>}
   </div>
 }
 

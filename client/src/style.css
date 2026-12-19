@@ -196,9 +196,14 @@ article h2 {
 .record { break-inside: avoid }
 .record + .record { margin-top: .7em }
 .record .row { align-items: baseline; gap: 1em }
-.education-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1em }
-.education-period { flex-shrink: 0; max-width: 48%; text-align: right }
-.education-period time, .education-heading span { display: inline-block; max-width: 100% }
+.education-heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) fit-content(48%);
+  align-items: baseline; column-gap: 1em;
+}
+.education-heading > div { grid-area: 1 / 1 }
+.education-heading time { grid-area: 1 / 2; max-width: none; text-align: right }
+.education-heading em { grid-area: 2 / 1 / 3 / -1 }
+.education-heading span { grid-area: 3 / 1 / 4 / -1 }
 .record b { font-size: 1.08em; color: #000 }
 time { flex-shrink: 0; max-width: 45%; font-size: .94em; font-weight: 500 }
 em { color: #445263 }
