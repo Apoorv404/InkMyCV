@@ -69,7 +69,7 @@ function Organise({ candidates, accountId, version, onResult, cancel }) {
   }
 
   return <>
-    <p>Groq will label the selected lines to help group entries and bullets. We skip the header and lines with detected contact details or links. Remove any other private information by unticking lines. <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+    <p>Groq labels selected lines to help group entries and bullets. We skip the detected header and lines with detected contact details or links. Untick any other private lines. They stay in your import and won’t go to Groq. <a href="/privacy.html#importing" target="_blank" rel="noopener">Privacy policy</a></p>
     <div className="import-lines">
       {candidates.map(row => <label key={row.index}>
         <input type="checkbox" checked={selected.includes(row)} disabled={pending}
@@ -78,7 +78,7 @@ function Organise({ candidates, accountId, version, onResult, cancel }) {
         {row.text}
       </label>)}
     </div>
-    {!valid && <p>Select 1–180 lines within the 16,000 character limit.</p>}
+    {!valid && <p>Select 1–180 lines totalling up to 16,000 characters, including formatting.</p>}
     {error && <p role="alert">{error}</p>}
     {pending && <p role="status">Organising lines… Stopping cannot retract text already sent.</p>}
     <div className="import-actions">
@@ -140,25 +140,26 @@ export default function ImportDialog({ current, font, replacing, account, versio
         setUseAI(true)
         showAI(false)
       }} /> : !result ? <>
-      <p>Bring your text into InkMyCV’s layout. You can review it before saving.</p>
+      <p>We’ll put your text into InkMyCV’s layout. Review the entries and preview the page before saving.</p>
       <input hidden type="file" ref={input} accept=".pdf,.docx" aria-label="Résumé file"
         onChange={e => { read(e.target.files[0]); e.target.value = '' }} />
       <button className="import-drop" disabled={reading} onClick={() => input.current.click()}
         onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); read(e.dataTransfer.files[0]) }}>
         <FileUp />{reading ? 'Reading file…' : 'Choose a file or drop it here'}
-        <span>Text-based PDF or DOCX · Up to 5 MB</span>
+        <span>PDF or DOCX · Up to 5 MB</span>
       </button>
+      <p>PDFs can have up to 15 pages. Each page needs selectable text. Remove blank pages and convert scans to text first.</p>
       {error && <p role="alert">{error}</p>}
       <p>Your file stays on this device. {account ? 'Confirming the import saves the result to your account.' : 'Guest imports stay in this browser.'}</p>
     </> : <>
-      <p>{result.name} · Check dates, links and how entries are grouped. You can edit them after importing.</p>
+      <p>{result.name} · Expand each section to check dates, links and bullets. Compare the layout with your original before importing.</p>
       {result.assisted ? <div className="import-modes">
         <button aria-pressed={!useAI} onClick={() => setUseAI(false)}>Local</button>
         <button aria-pressed={useAI} onClick={() => setUseAI(true)}>AI-assisted</button>
       </div> : allowAI && result.source.candidates.length > 0 &&
         <button className="link" onClick={() => showAI(true)}><Sparkles />Organise with AI (optional)</button>}
       {result.source.unstructured &&
-        <p>We couldn’t identify a header. Check Other information for ungrouped text.</p>}
+        <p>We couldn’t find section headings. Check Other information or try a file with headings such as Education and Experience.</p>}
       <div className="import-modes" role="group" aria-label="Import preview">
         <button aria-pressed={!layout} onClick={() => setLayout(false)}><List />Entries</button>
         <button aria-pressed={layout} onClick={() => setLayout(true)}><FileText />Preview layout</button>
@@ -173,6 +174,7 @@ export default function ImportDialog({ current, font, replacing, account, versio
       {!valid && <p role="alert">This résumé is too large to save. Choose a shorter file.</p>}
       {replacing && <div className="import-replace">
         <button className="link" onClick={() => backup(current, font)}>Download current data (JSON)</button>
+        <p>Keep this copy private. You can use it for reference, but InkMyCV can’t restore a résumé from JSON.</p>
         <label><input type="checkbox" checked={confirm} onChange={e => setConfirm(e.target.checked)} />
           Replace my current {account ? 'account' : 'guest'} résumé, including hidden sections.</label>
       </div>}

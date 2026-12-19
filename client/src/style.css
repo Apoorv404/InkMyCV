@@ -65,7 +65,7 @@ nav { height: 72px; gap: 22px }
 .subtitle { padding: 3px 0 3px 21px; border-left: 1px solid var(--border); color: var(--muted); font-weight: 500 }
 [role=status] { margin-left: auto; color: var(--muted); gap: 6px; font-size: 13px }
 [role=status] svg, .link { color: var(--green) }
-.theme-toggle, .print-icon {
+.theme-toggle {
   width: 39px; height: 39px; border-radius: 10px; flex-shrink: 0;
   color: var(--muted); border: 1px solid var(--border);
 }
@@ -218,10 +218,10 @@ li { padding-left: .15em; margin-top: .17em; white-space: pre-line }
 .skills .record > :only-child { grid-column: 1 / -1 }
 .skills .record ul:first-child { margin-top: 0 }
 
-@media screen and (min-width: 901px) and (max-width: 1010px) {
+@media screen and (min-width: 901px) and (max-width: 1010px), screen and (max-width: 365px) {
   .toolbar { gap: 7px }
   .toolbar h2 { font-size: 16px }
-  .toolbar > span, .font-picker svg:first-child { display: none }
+  .toolbar > span, .toolbar h2:before, .font-picker svg:first-child { display: none }
   .font-picker select { padding-left: 10px }
 }
 @media screen and (max-width: 900px) {
@@ -234,7 +234,7 @@ li { padding-left: .15em; margin-top: .17em; white-space: pre-line }
   nav { gap: 6px; height: 64px }
   .brand { font-size: 20px; gap: 6px }
   .brand img { width: 30px; height: 30px }
-  .theme-toggle, .print-icon { width: 36px; height: 36px }
+  .theme-toggle { width: 36px; height: 36px }
   .toolbar { height: auto; flex-wrap: wrap; gap: 8px; margin-bottom: 12px }
   .toolbar h2 { flex: 1 0 65% }
   .toolbar > span { order: 1 }

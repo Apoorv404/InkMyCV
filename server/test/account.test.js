@@ -302,7 +302,7 @@ test('PDF export renders only the signed-in account’s matching saved version',
   const request = { accountId: user.account.id, version: 0 }
   await call('resume/pdf', request, '', 401)
   await call('resume/pdf', request, user.cookie, 409)
-  const saved = { draft: emptyDraft('Isha Patil'), font: 'Lora' }
+  const saved = { draft: emptyDraft('Isha Patil'), font: 'Computer Modern' }
   await call('resume', { ...request, ...saved }, user.cookie)
   await call('resume/pdf', request, user.cookie, 409)
   await call('resume/pdf', { accountId: 'another', version: 1 }, user.cookie, 403)

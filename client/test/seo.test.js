@@ -29,6 +29,7 @@ test('public pages have unique descriptions and share the branded preview', () =
     assert.equal(png.readUInt32BE(20), Number(meta('og:image:height')))
     if (path === '/') {
       assert.equal(meta('og:title'), 'InkMyCV')
+      assert.match(meta('description'), /import.*PDF.*DOCX/i)
       assert.match(meta('og:description'), /Sign in.*ATS Readiness Score.*optional AI review/i)
       assert.equal(meta('twitter:title'), meta('og:title'))
       assert.equal(meta('twitter:description'), meta('og:description'))

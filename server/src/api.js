@@ -130,7 +130,7 @@ export function createApi(directory, makePdf = renderPdf, db = openDatabase(dire
     } catch (err) {
       if (res.destroyed) return
       console.error('PDF export failed:', err.name)
-      res.status(503).json({ error: 'PDF download unavailable. Use the print button to save as PDF.' })
+      res.status(503).json({ error: 'PDF download is temporarily unavailable. Please try again later.' })
     }
   })
 

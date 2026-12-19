@@ -2,7 +2,7 @@
 
 [**Open InkMyCV**](https://inkmycv.onrender.com/) · [Privacy Policy](https://inkmycv.onrender.com/privacy.html) · [Terms of Service](https://inkmycv.onrender.com/terms.html)
 
-InkMyCV is a free résumé builder for students and early-career professionals. You can start without an account, see your changes in a live A4 preview and save a PDF without a watermark.
+InkMyCV is a free résumé builder for students and early-career professionals. Start from scratch or [import a PDF or DOCX](#import-an-existing-résumé) without an account. See your changes in a live A4 preview and save a PDF without a watermark.
 
 Sign in for a live [ATS Readiness Score](#ats-readiness-score) as you write. When [AI review](#optional-ai-review) is available, you can also request feedback on your saved résumé and approve suggested edits one at a time.
 
@@ -11,27 +11,46 @@ Sign in for a live [ATS Readiness Score](#ats-readiness-score) as you write. Whe
 ## What you can customise
 
 - **Sections** — Put projects above work experience, add a section for volunteer work or hide a section without losing its contents.
-- **Education** — Show a GPA, CGPA or percentage for each qualification, or leave the score out.
+- **Education** — The location appears beside the school name and the dates align on the right. An optional GPA, CGPA or percentage appears below the degree and field of study.
 - **Experience** — Enter the organisation and position on the left, with location and duration on the right. If you previously typed the location in the organisation field, you can move it to **Location**. Existing text stays intact until you edit it.
 - **Skills** — Choose any combination of **Programming Languages**, **Libraries/Frameworks**, **Tools / Platforms** and **Databases**, or add your own categories. Empty presets stay out of the résumé.
 - **Links** — Make social profiles, projects, certificates and awards clickable in your résumé.
-- **Appearance** — Choose from five résumé fonts and switch between light and dark editor themes.
+- **Appearance** — Choose from six résumé fonts and switch between light and dark editor themes. Computer Modern uses CMU Serif with small caps for the name and section headings.
 
 ## Import an existing résumé
 
-Choose **Import résumé** on the home page or in the editor. Pick or drop a text-based PDF (up to 15 pages) or DOCX up to 5 MB. InkMyCV reads the file in your browser and uses its own layout. It doesn’t perform OCR. Multi-column layouts, tables and unusual headings can mix up entries. Expand each section to check it against **Compare extracted text**, especially dates, links and bullets.
+InkMyCV reads the file in your browser and puts the text into editable fields. It uses InkMyCV’s layout and keeps your selected font and **Show icons** setting. The original file stays on your device.
 
-Guests can complete the entire import locally. When AI is available, signed-in users can choose **Organise with AI**, deselect private lines and select **Send to Groq**. The model suggests how to group lines. Compare the local and assisted results before choosing one. No AI request is needed to import.
+1. Select **Import résumé from PDF or DOCX** on the home page or **Import résumé** in the editor. Choose or drop a file up to **5 MB**. PDFs can have up to **15 pages** and need selectable text on every page.
+2. Under **Entries**, expand each section to check names, links, dates, scores and bullets. Open **Compare extracted text** to see what InkMyCV read. Check **Other information** for ungrouped text.
+3. Select **Preview layout** to see the formatted résumé. You can switch back to **Entries** or cancel without changing your draft.
+4. Choose **Import & edit** for an empty draft. If you already have a résumé, tick the confirmation box and choose **Replace résumé**. Wait for **Saved locally** or **Saved to account** before closing the editor.
 
-Only the final **Import & edit** or **Replace résumé** action changes the draft. Replacing also removes hidden sections. You can download the previous data as JSON for reference before confirming. Keep that file private. The importer accepts PDF and DOCX only.
+**Replacing a résumé removes the previous draft, including hidden sections.** Before replacing, you can choose **Download current data (JSON)** to keep a private copy of the old fields and font. InkMyCV cannot restore a draft from JSON. To keep a formatted copy, cancel and export the current résumé as a PDF first.
+
+### Optional help organising entries
+
+When available, signed-in users can select **Organise with AI (optional)** before saving. InkMyCV skips the detected header and lines with detected contact details or links. Check the remaining lines for private information. Unticking a line excludes it from the AI request and keeps it in the local import.
+
+**Send to Groq** shares the selected lines with GroqCloud. The model labels lines so InkMyCV can group the original text into entries and bullets. Switch between **Local** and **AI-assisted** to choose the result to import. Cancelling cannot recall lines already sent. [AI request limits](#availability-and-limits) also apply to import assistance.
+
+### Troubleshooting imports
+
+| What happened | What to try |
+| --- | --- |
+| The PDF has no readable text | Remove blank pages. For scans, use text recognition (OCR) first or export a DOCX from the original editor. Unlock password-protected PDFs before importing. |
+| Sections or bullets are mixed together | Try a single-column file with headings such as Education, Experience, Skills and Projects. Tables and unusual headings can change the reading order. Compare the result with the original file and correct fields in the editor. |
+| Import is unavailable in the editor | Wait for the current save or download to finish. If saving failed, use **Retry save** first. |
+| AI help is missing or fails | Local import works without AI. AI help requires a signed-in account, an enabled service, a recognised section heading and eligible lines. Select up to 180 lines within 16,000 characters, including formatting. |
 
 ## Guest mode and accounts
 
 | | Guest | Signed in |
 | --- | --- | --- |
 | Draft storage | One draft in this browser | One résumé saved automatically to your account |
+| PDF or DOCX import | Local processing and preview | Local processing and preview, with optional AI help when enabled |
 | Access | Same device and browser profile | Any device where you sign in |
-| PDF export | Print or save as PDF in your browser | Browser printing or a direct PDF download |
+| PDF export | Print or save as PDF in your browser | Download a PDF after autosave finishes |
 | ATS Readiness Score | Unavailable | Live score and suggestions in your browser |
 | AI review | Unavailable | Optional review of your saved résumé when enabled |
 
@@ -97,7 +116,7 @@ The filtered review request must fit within 16,000 characters, including formatt
 
 Anyone who uses the same browser profile can open a guest draft. Clearing site data removes it.
 
-Deleting your account removes your account and saved résumé from the active database and ends all sessions. Guest drafts and downloaded PDFs stay on your devices. Copies in backups may remain until those backups expire.
+Deleting your account removes your account and saved résumé from the active database and ends all sessions. Guest drafts, source files, downloaded PDFs and JSON copies stay on your devices. Copies in backups may remain until those backups expire.
 
 ## Support InkMyCV
 

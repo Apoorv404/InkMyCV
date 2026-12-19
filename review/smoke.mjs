@@ -87,6 +87,10 @@ try {
     if (request.method() === 'POST' || request.method() === 'PUT') submissions.push(new URL(request.url()).pathname)
   })
   await click('Continue as guest')
+  const printButton = page.getByRole('button', { name: 'Print / Save as PDF' })
+  const downloadButton = page.getByRole('button', { name: 'Download PDF' })
+  await printButton.waitFor()
+  assert.equal(await downloadButton.count(), 0)
   await click('Review résumé with AI')
   await dialog.getByRole('heading', { name: 'Log in for AI review' }).waitFor()
   await dialog.getByRole('button', { name: 'Close', exact: true }).click()
@@ -97,6 +101,8 @@ try {
   await dialog.locator('input[name=password]').fill(credentials.password)
   await dialog.getByRole('button', { name: 'Log in', exact: true }).click()
   await page.locator('article').getByText('Test User').waitFor()
+  assert.equal(await printButton.count(), 0)
+  assert.ok(await downloadButton.isEnabled())
   // Opening the new fields must not migrate, import or autosave an existing résumé.
   await click('Experience')
   assert.equal(await page.getByLabel('Location', { exact: true }).inputValue(), '')
@@ -114,6 +120,8 @@ try {
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('folio.draft.v1'))), guest)
   for (const width of [390, 1200]) {
     await page.setViewportSize({ width, height: 820 })
+    assert.equal(await printButton.count(), 0)
+    assert.ok(await downloadButton.isVisible())
     await click('Review résumé with AI')
     await dialog.getByText('7 sections included').waitFor()
     assert.equal(await dialog.getByRole('checkbox').count(), 0)

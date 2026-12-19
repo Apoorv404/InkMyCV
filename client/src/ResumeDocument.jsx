@@ -2,16 +2,25 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/lora'
 import '@fontsource-variable/roboto-slab'
 import '@fontsource-variable/source-sans-3'
+import './computer-modern.css'
 import './style.css'
 import { fonts } from '../../shared/fonts.js'
 import { visibleSections, webLink } from './draft'
 import { ProfileLinks } from './SocialLinks'
 import { educationDates, formatScore } from './education'
 
-function ContactHeader({ contact }) {
+// CMU's native small caps copy out of Chrome PDFs as private-use characters.
+// Size ordinary letters instead so names and headings stay searchable.
+function headingText(text, font) {
+  if (font !== 'Computer Modern') return text
+  return text.split(/(\p{Ll}+)/u).map((part, i) =>
+    i % 2 ? <span key={i}>{part}</span> : part)
+}
+
+function ContactHeader({ contact, font }) {
   const { name, title, location, email, phone, links } = contact
   return <div className="identity">
-    {name.trim() ? <h1>{name}</h1> : <h1 className="name-hint">Your Name</h1>}
+    {name.trim() ? <h1>{headingText(name, font)}</h1> : <h1 className="name-hint">Your Name</h1>}
     {title?.trim() && <div className="professional-title">{title.trim()}</div>}
     <div className="contact-line">
       {location.trim() && <span>{location}</span>}
@@ -109,11 +118,11 @@ function ResumeEntry({ item, kind }) {
 
 export default function ResumeDocument({ draft, font }) {
   return (
-    <article style={{ fontFamily: fonts[font] }}>
-      <ContactHeader contact={draft.contact} />
+    <article data-font={font} style={{ fontFamily: fonts[font] }}>
+      <ContactHeader contact={draft.contact} font={font} />
       {visibleSections(draft).map(s =>
         <section key={s.id} className={s.kind}>
-          <h2>{s.name}</h2>
+          <h2>{headingText(s.name, font)}</h2>
           {s.entries.map(item => <ResumeEntry key={item.id} item={item} kind={s.kind} />)}
         </section>
       )}

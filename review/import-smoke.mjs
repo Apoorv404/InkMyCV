@@ -72,6 +72,15 @@ try {
   await click('Cancel')
   await page.reload()
   await page.locator('article').getByText('Anika Example').waitFor()
+  // Print and re-import to catch non-searchable small caps in the PDF.
+  await page.getByLabel('Résumé font').selectOption('Computer Modern')
+  await page.evaluate(() => document.fonts.ready)
+  const printed = await page.pdf({ preferCSSPageSize: true })
+  assert.match(printed.toString('latin1'), /CMUSerif-Roman/)
+  await click('Import résumé')
+  await choose({ ...pdf, buffer: printed })
+  await dialog.getByText('ANIKA EXAMPLE', { exact: true }).waitFor()
+  await click('Cancel')
   assert.deepEqual(writes, [])
 
   const headers = { 'X-InkMyCV': '1' }

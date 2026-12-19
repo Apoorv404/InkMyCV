@@ -126,14 +126,14 @@ export default function Workspace({ user, appearance, updateAppearance, children
           {status === 'saved' && (account ? <CloudCheck /> : <CheckCheck />)}
           {messages[status]}
         </div>
-        {account ? <div className="export-actions">
-          <button className="print" disabled={blocked || status !== 'saved'} onClick={downloadPdf}
+        {account ? (
+          <button className="print download-pdf" disabled={blocked || status !== 'saved'} onClick={downloadPdf}
             aria-label={downloading ? 'Preparing PDF' : 'Download PDF'} title="Download your saved résumé as a PDF">
             <Download /><span>{downloading ? 'Preparing…' : 'Download PDF'}</span>
           </button>
-          <button className="print-icon" aria-label="Print / Save as PDF" title="Print / Save as PDF"
-            onClick={printResume}><Printer /></button>
-        </div> : <button className="print" onClick={printResume}><Printer />Print / Save as PDF</button>}
+        ) : (
+          <button className="print" onClick={printResume}><Printer />Print / Save as PDF</button>
+        )}
         {account && <AccountMenu email={account.email} disabled={blocked} onLogout={() => leave(onLogout)}
           onDelete={onDelete} />}
       </nav>

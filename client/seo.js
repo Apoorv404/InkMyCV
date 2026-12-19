@@ -1,7 +1,7 @@
 const descriptions = {
-  '/': 'Build a resume and export a watermark-free PDF for free. Sign in for a live ATS Readiness Score, actionable tips and optional AI review.',
-  '/privacy.html': 'Learn how InkMyCV stores guest drafts and account data, handles PDF exports and lets you delete your account.',
-  '/terms.html': 'Read the terms for using InkMyCV, including account access, ownership of your resume, free exports and optional contributions.',
+  '/': 'Build a resume or import a PDF or DOCX for free. Export a watermark-free PDF. Sign in for a live ATS Readiness Score and optional AI review.',
+  '/privacy.html': 'Learn how InkMyCV reads PDF and DOCX files in your browser, stores drafts, handles optional AI requests and lets you delete your account.',
+  '/terms.html': 'Read the terms for using InkMyCV, including resume imports, account access, ownership of your content, free exports and optional contributions.',
 }
 
 const imageAlt = 'InkMyCV free résumé builder showing a sample ATS Readiness Score of 84 and the AI review tip “Show your impact with numbers.”'

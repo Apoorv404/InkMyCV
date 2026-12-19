@@ -1,0 +1,28 @@
+/* Use only the WOFF2 faces needed by the document and the offline PDF renderer. */
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('computer-modern/fonts/cmu-serif-500-roman.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('computer-modern/fonts/cmu-serif-700-roman.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('computer-modern/fonts/cmu-serif-500-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+
+article[data-font="Computer Modern"] {
+  font-variant-ligatures: none;
+}
+article[data-font="Computer Modern"] :is(h1, h2) {
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+article[data-font="Computer Modern"] :is(h1, h2) span { font-size: .8em }

@@ -16,8 +16,9 @@ function browser(dark = false) {
   }
 }
 
-test('Classic and Inter use distinct families for the document', () => {
+test('Classic, Computer Modern and Inter use distinct families for the document', () => {
   assert.match(fonts.Classic, /Georgia/)
+  assert.match(fonts['Computer Modern'], /CMU Serif/)
   assert.match(fonts.Inter, /Inter Variable/)
   assert.notEqual(fonts.Classic, fonts.Inter)
 })
