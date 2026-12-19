@@ -72,8 +72,15 @@ try {
   await click('Cancel')
   await page.reload()
   await page.locator('article').getByText('Anika Example').waitFor()
+  const fontPicker = page.getByLabel('Résumé font')
+  assert.equal(await fontPicker.inputValue(), 'Inter')
+  assert.deepEqual(await fontPicker.locator('optgroup').evaluateAll(groups =>
+    groups.map(group => [group.label, ...Array.from(group.children, option => option.value)])), [
+    ['Recommended', 'Computer Modern', 'Classic', 'Roboto Slab'],
+    ['Other fonts', 'Inter', 'Lora', 'Source Sans 3'],
+  ])
   // Print and re-import to catch non-searchable small caps in the PDF.
-  await page.getByLabel('Résumé font').selectOption('Computer Modern')
+  await fontPicker.selectOption('Computer Modern')
   await page.evaluate(() => document.fonts.ready)
   const printed = await page.pdf({ preferCSSPageSize: true })
   assert.match(printed.toString('latin1'), /CMUSerif-Roman/)

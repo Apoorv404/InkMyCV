@@ -15,7 +15,7 @@ Sign in for a live [ATS Readiness Score](#ats-readiness-score) as you write. Whe
 - **Experience** — Enter the organisation and position on the left, with location and duration on the right. If you previously typed the location in the organisation field, you can move it to **Location**. Existing text stays intact until you edit it.
 - **Skills** — Choose any combination of **Programming Languages**, **Libraries/Frameworks**, **Tools / Platforms** and **Databases**, or add your own categories. Empty presets stay out of the résumé.
 - **Links** — Make social profiles, projects, certificates and awards clickable in your résumé.
-- **Appearance** — Choose from six résumé fonts and switch between light and dark editor themes. Computer Modern uses CMU Serif with small caps for the name and section headings.
+- **Appearance** — Choose from six résumé fonts and switch between light and dark editor themes. Inter is the default. For smaller PDFs, try Computer Modern, Classic or Roboto Slab. File size varies by résumé and browser. Computer Modern uses CMU Serif with small caps for the name and section headings.
 
 ## Import an existing résumé
 

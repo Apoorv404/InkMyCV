@@ -3,17 +3,24 @@ import { ChevronDown, Minus, Plus, Type } from 'lucide-react'
 import { defaultFont, fonts } from '../../shared/fonts.js'
 import ResumeDocument from './ResumeDocument'
 
+const recommendedFonts = ['Computer Modern', 'Classic', 'Roboto Slab']
+const otherFonts = Object.keys(fonts).filter(name => !recommendedFonts.includes(name))
+const fontHint = 'Try the recommended fonts for smaller PDFs. File size varies by résumé and browser.'
+
+function fontOption(name) {
+  return <option key={name} style={{ fontFamily: fonts[name] }}>{name}</option>
+}
+
 export default function Preview({ draft, font = defaultFont, onFontChange }) {
   const [zoom, setZoom] = useState(100)
   return <div className="preview">
     <div className="row toolbar">
       <h2>Live preview</h2>
-      <label className="font-picker" title="Résumé font">
+      <label className="font-picker" title={fontHint}>
         <Type aria-hidden="true" />
-        <select aria-label="Résumé font" value={font} onChange={event => onFontChange(event.target.value)}>
-          {Object.entries(fonts).map(([name, family]) =>
-            <option key={name} style={{ fontFamily: family }}>{name}</option>
-          )}
+        <select aria-label="Résumé font" aria-description={fontHint} value={font} onChange={event => onFontChange(event.target.value)}>
+          <optgroup label="Recommended">{recommendedFonts.map(fontOption)}</optgroup>
+          <optgroup label="Other fonts">{otherFonts.map(fontOption)}</optgroup>
         </select>
         <ChevronDown aria-hidden="true" />
       </label>

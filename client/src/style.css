@@ -122,7 +122,7 @@ input, textarea, select {
   border-radius: 7px; border: 1px solid var(--field-border); background: var(--field);
   font-size: 14px; font-weight: 400; color: var(--ink);
 }
-option { background: var(--surface); color: var(--ink) }
+optgroup, option { background: var(--surface); color: var(--ink) }
 ::placeholder { color: var(--placeholder); opacity: 1 }
 input:focus, textarea:focus, select:focus { outline: 2px solid var(--green); outline-offset: -1px }
 .score-input { display: block; position: relative }
