@@ -7,7 +7,17 @@ import './landing.css'
 import { loadAppearance, saveAppearance } from './appearance'
 import Landing, { Brand, ThemeToggle } from './Landing'
 
-// The static site never checks sessions or asks the editor for usage statistics.
+// Start waking the editor once per page load, without waiting for it or sending a session.
+fetch(__APP_ORIGIN__ + '/healthz', {
+  mode: 'no-cors',
+  credentials: 'omit',
+  referrerPolicy: 'no-referrer',
+  cache: 'no-store',
+  keepalive: true,
+}).catch(() => {
+  // The static page and its links work even if the editor is unreachable.
+})
+
 function PublicHome() {
   const [appearance, setAppearance] = useState(() => loadAppearance())
   const dark = appearance.theme === 'dark'
