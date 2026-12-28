@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Sun, Moon } from 'lucide-react'
 import { request, session } from './account'
 import { loadAppearance, saveAppearance } from './appearance'
 import Workspace from './Workspace'
-import Landing from './Landing'
+import Landing, { Brand, ThemeToggle } from './Landing'
 import Auth from './Auth'
 import DeleteAccount from './DeleteAccount'
 import './landing.css'
@@ -64,33 +63,31 @@ function App() {
     setLoadError('')
     try {
       const current = await session()
-      show(current, Boolean(current.account) || location.hash === '#builder' || importing, importing)
+      const intent = location.hash
+      importing ||= intent === '#import'
+      show(current, Boolean(current.account) || intent === '#builder' || importing, importing)
+      if (!current.account && (intent === '#login' || intent === '#signup')) setAuthMode(intent.slice(1))
     } catch (error) {
       setLoadError(error.message)
     }
   }
   useEffect(() => { restore() }, [])
 
-  const brand = <div className="brand">
-    <img src="/inkmycv.svg" width="40" height="40" alt="" />
-    <span>InkMy<span className="brand-accent">CV</span></span>
-  </div>
-  const theme = <button className="theme-toggle" aria-label="Dark mode" aria-pressed={dark}
-    title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-    onClick={() => updateAppearance({ theme: dark ? 'light' : 'dark' })}>
-    {dark ? <Sun /> : <Moon />}
-  </button>
+  const brand = <Brand />
+  const theme = <ThemeToggle dark={dark} onClick={() => updateAppearance({ theme: dark ? 'light' : 'dark' })} />
 
-  if (!user) return <div className="loading">
-    {brand}
-    {loadError ? <>
-      <p role="alert">{loadError}</p>
-      <button className="primary" onClick={() => restore()}>Retry</button>
-      <button className="link" onClick={() => show({ account: null }, true)}>Continue as guest</button>
-    </> : <p>Opening InkMyCV…</p>}
+  const openingEditor = !user && (editing || Boolean(location.hash))
+  const retry = loadError && <div className="notice" role="alert">
+    {loadError}
+    <button onClick={() => restore()}>Retry</button>
+    {openingEditor && <button onClick={() => show({ account: null }, true)}>Continue as guest</button>}
+  </div>
+  if (openingEditor) return <div className="loading">
+    {brand}{retry || <p>Opening InkMyCV…</p>}
   </div>
 
   return <>
+    {retry}
     {deleted && <div className="notice" role="status">
       Account and saved résumé deleted. You’re signed out on all devices.
       <button onClick={() => setDeleted(false)}>Dismiss</button>
@@ -102,9 +99,9 @@ function App() {
       leaving={leaving} onLogout={logOut} onDelete={() => setConfirmDelete(true)}
       onHome={() => show({ account: user.account }, false)}>
       {brand}{theme}
-    </Workspace> : <Landing account={user.account} leaving={leaving} onLogout={logOut} openAuth={setAuthMode}
-      onDelete={() => setConfirmDelete(true)} start={() => user.account ? restore() : show({ account: null }, true)}
-      importResume={() => user.account ? restore(true) : show({ account: null }, true, true)}>
+    </Workspace> : <Landing account={user?.account} pending={!user && !loadError} leaving={leaving} onLogout={logOut} openAuth={setAuthMode}
+      onDelete={() => setConfirmDelete(true)} start={() => user?.account ? restore() : show({ account: null }, true)}
+      importResume={() => user?.account ? restore(true) : show({ account: null }, true, true)}>
       {brand}{theme}
     </Landing>}
     {authMode && <Auth mode={authMode} setMode={setAuthMode} onLogin={next => show(next, true)} />}

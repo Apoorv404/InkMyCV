@@ -58,7 +58,6 @@
 .footer-policies a:hover, .footer-policies a:focus-visible { color: var(--green); text-decoration: underline }
 .footer-support { gap: 18px }
 .footer-author { color: var(--green); font-weight: 600; text-decoration: none; white-space: nowrap }
-.footer-author svg { width: 16px; height: 16px; vertical-align: middle }
 .footer-author:hover, .footer-author:focus-visible { text-decoration: underline }
 .landing-footer .support { background: var(--tint); padding: 11px 16px; border-radius: 24px }
 .landing-footer .support svg { fill: currentColor }
@@ -166,6 +165,17 @@
 .landing .theme-toggle { border: 0; color: var(--ink) }
 .landing nav .primary { padding: 11px 20px }
 .landing .login-button { padding: 10px 4px }
+.app-link {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: fit-content; font-weight: 600; text-decoration: none; border-radius: 9px;
+}
+.app-link:not(.primary, .link) { color: inherit }
+.app-link:hover { background: var(--tint); color: var(--green) }
+.app-link.primary:hover { background: #056253; color: white }
+.import-start { margin: 0 0 10px }
+@media screen and (max-width: 900px) {
+  .intro .import-start { margin-inline: auto }
+}
 .welcome { display: block; padding: 0 0 42px }
 .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: clamp(40px, 6vw, 100px) 0 }
 .intro { min-width: 0; position: relative; z-index: 1 }
@@ -177,7 +187,7 @@
 .intro h1 em { font-family: 'Lora Variable', Georgia, serif; color: var(--green); font-weight: 550 }
 .intro p { font-size: clamp(16px, 1.35vw, 19px); color: var(--muted); line-height: 1.65; max-width: 465px }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 32px 0 16px }
-.hero-actions button { padding: 16px 22px; font-size: 15px }
+.hero-actions > * { padding: 16px 22px; font-size: 15px }
 .hero-actions .primary { box-shadow: 0 6px 16px #08796721 }
 .guest-action { border: 1px solid var(--field-border); border-radius: 9px }
 .intro small { color: var(--muted); font-size: 12px; line-height: 1.5 }
@@ -270,7 +280,7 @@
 .review-tag span { display: flex; align-items: center; gap: 1cqw; color: #087967; font-weight: 700 }
 .review-tag svg { width: 3.5cqw; height: 3.5cqw }
 @media screen and (max-width: 1000px) {
-  .hero-actions button { padding: 14px 15px; font-size: 14px }
+  .hero-actions > * { padding: 14px 15px; font-size: 14px }
   .benefits > div { flex-direction: column }
 }
 @media screen and (max-width: 800px) {
@@ -289,7 +299,7 @@
   .landing nav .primary { padding: 10px 12px; font-size: 13px }
   .landing .brand { font-size: 18px }
   .hero-actions { gap: 10px }
-  .hero-actions button { padding-inline: 12px; font-size: 13px }
+  .hero-actions > * { padding-inline: 12px; font-size: 13px }
   .auth { padding: 24px }
 }
 @media screen and (max-width: 370px) {
@@ -301,4 +311,5 @@
   .landing nav .primary { padding-inline: 8px }
   .landing nav:has(.account-menu) .primary { padding-inline: 6px; font-size: 12px }
   .hero-actions { flex-direction: column }
+  .hero-actions .app-link { width: 100% }
 }

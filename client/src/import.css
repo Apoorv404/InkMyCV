@@ -1,10 +1,6 @@
-.import-start { margin: 0 0 10px }
 .account-strip .review { margin-left: auto }
 @media screen and (max-width: 780px) {
   .account-strip > span { display: none }
-}
-@media screen and (max-width: 900px) {
-  .intro .import-start { margin-inline: auto }
 }
 .auth.import-dialog { width: min(560px, 94%); max-height: 90dvh; overflow-wrap: anywhere }
 .auth.import-dialog[data-layout=true] { width: min(840px, 94%) }

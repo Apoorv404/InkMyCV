@@ -7,6 +7,22 @@ const origin = 'https://inkmycv.example'
 const site = siteMetadata(origin + '/')
 const read = path => readFileSync(new URL('../' + path, import.meta.url))
 
+test('Google ownership verification uses only a configured token on the homepage', () => {
+  const verified = siteMetadata(origin, '  public-token_123  ')
+  const verification = (plugin, path) => plugin.transformIndexHtml('<title>InkMyCV</title>', { path })
+    .filter(({ attrs }) => attrs.name === 'google-site-verification')
+  for (const path of ['/', '/index.html']) {
+    assert.deepEqual(verification(verified, path), [{
+      tag: 'meta', attrs: { name: 'google-site-verification', content: 'public-token_123' }, injectTo: 'head',
+    }])
+    assert.deepEqual(verification(site, path), [])
+  }
+  assert.deepEqual(verification(verified, '/terms.html'), [])
+  assert.deepEqual(verification(verified, '/privacy.html'), [])
+  assert.throws(() => siteMetadata(origin, '<meta name="google-site-verification" content="token">'),
+    /GOOGLE_SITE_VERIFICATION/)
+})
+
 test('public pages have unique descriptions and share the branded preview', () => {
   const descriptions = new Set()
   for (const path of ['/', '/privacy.html', '/terms.html']) {

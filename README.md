@@ -121,3 +121,22 @@ Deleting your account removes your account and saved résumé from the active da
 ## Support InkMyCV
 
 InkMyCV is free to use. If it helped you, you can [buy Apoorv a chai](https://buymeachai.in/apoorv) in India or [buy him a coffee](https://buymeacoffee.com/apoorvjadhav) internationally.
+
+## Search indexing on Render
+
+After 15 minutes of inactivity, [Render Free can block crawlers](https://render.com/docs/free#automatic-robotstxt-responses) by serving its own `robots.txt` while the web service sleeps. A request for that file won't wake the app. [Google can cache those rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec#caching), so visiting the editor before submitting a sitemap is only a temporary measure.
+
+### Publish the public pages
+
+1. Deploy the updated app to the existing Docker service. Keep the editor at its current address to preserve access to guest drafts and account sessions. Check that `/#login`, `/#signup`, `/#builder` and `/#import` work in a signed-out browser.
+2. Create a separate Render Blueprint from [render.yaml](render.yaml). It defines one [static site](https://render.com/docs/static-sites) for the homepage, privacy policy and terms. To configure it manually, run `npm ci --include=dev && npm run build:public` from the repository root and publish `client/dist-public`. Set `VITE_APP_URL` to the editor origin if it differs from `https://inkmycv.onrender.com`. The static site never needs database credentials or API keys.
+3. Use the static site's assigned HTTPS URL as the public address. The build reads [RENDER_EXTERNAL_URL](https://render.com/docs/environment-variables#render_external_url) by default. For a custom domain, set `VITE_SITE_URL` to its HTTPS origin on the static site and rebuild. Once the public pages work, set `VITE_SITE_URL` to that same public origin on the Docker service and rebuild so both copies point to one canonical address. Share the public URL for new visitors.
+4. Check the public site's `/robots.txt` and `/sitemap.xml` after the editor has been idle for 15 minutes. The sitemap should list only the public homepage, privacy policy and terms. Opening the homepage should make no API calls. Following an editor link can still take about a minute.
+
+### Verify with Google
+
+1. In [Search Console](https://search.google.com/search-console/welcome), add the exact public HTTPS address as a **URL prefix** property. Choose [HTML tag verification](https://support.google.com/webmasters/answer/9008080?hl=en).
+2. Set `GOOGLE_SITE_VERIFICATION` on the static site to just the tag's `content` value. Rebuild, check the homepage source for the tag and click **Verify**. Keep the value configured for future checks.
+3. Under **Sitemaps**, submit `sitemap.xml`. In **URL Inspection**, inspect the public homepage, select **Test live URL** and then **Request indexing**. Monitor the **Page indexing** report. [Google decides when and whether to index each page](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
+To test locally, run `npm run build`, set `VITE_SITE_URL` to `https://public.example` for `npm run build:public`, then run `node review/seo-smoke.mjs`. The test uses local build files and intercepts browser requests.

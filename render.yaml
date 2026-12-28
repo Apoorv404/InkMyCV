@@ -1,0 +1,14 @@
+# Public pages only. The existing Docker web service owns the editor and API.
+services:
+  - type: web
+    runtime: static
+    name: inkmycv-public
+    buildCommand: npm ci --include=dev && npm run build:public
+    staticPublishPath: ./client/dist-public
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_APP_URL
+        value: https://inkmycv.onrender.com

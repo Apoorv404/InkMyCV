@@ -10,6 +10,7 @@ COPY shared/ shared/
 ARG VITE_SUPPORT_URL
 ARG RENDER_EXTERNAL_URL
 ARG VITE_SITE_URL
+ARG GOOGLE_SITE_VERIFICATION
 RUN npm run build
 
 FROM debian:bookworm-slim AS reviewer

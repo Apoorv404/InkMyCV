@@ -6,13 +6,21 @@ const descriptions = {
 
 const imageAlt = 'InkMyCV free résumé builder showing a sample ATS Readiness Score of 84 and the AI review tip “Show your impact with numbers.”'
 
-export function siteMetadata(siteUrl) {
+export function siteOrigin(siteUrl) {
   const url = new URL(siteUrl)
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
     url.pathname !== '/' || url.search || url.hash) {
     throw new Error('Use a public site origin without credentials, paths, queries or fragments.')
   }
-  const origin = url.origin
+  return url.origin
+}
+
+export function siteMetadata(siteUrl, verification = '') {
+  const origin = siteOrigin(siteUrl)
+  verification = verification.trim()
+  if (verification && !/^[A-Za-z0-9_-]+$/.test(verification)) {
+    throw new Error('Set GOOGLE_SITE_VERIFICATION to the content value of the Google HTML tag.')
+  }
   const image = origin + '/og-image.png?v=2'
   const files = {
     'robots.txt': 'User-agent: *\nDisallow: /api/\n\nSitemap: ' + origin + '/sitemap.xml\n',
@@ -72,6 +80,9 @@ export function siteMetadata(siteUrl) {
         tags.push({ tag: 'meta', attrs: { [attribute]: key, content } })
       }
       if (path === '/') {
+        if (verification) {
+          tags.push({ tag: 'meta', attrs: { name: 'google-site-verification', content: verification } })
+        }
         tags.push({
           tag: 'script', attrs: { type: 'application/ld+json' },
           children: JSON.stringify({

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { request } from './account'
-import { ArrowRight, CloudCheck, Download, FilePenLine, FileUp, Gauge, Github, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { ArrowRight, CloudCheck, Download, FilePenLine, FileUp, Gauge, Moon, SlidersHorizontal, Sparkles, Sun } from 'lucide-react'
 import AccountMenu from './AccountMenu'
 import { SupportButton } from './Upcoming'
 
@@ -43,7 +43,7 @@ function LandingStats() {
 }
 
 function SamplePage() {
-  return <div className="showcase" aria-hidden="true">
+  return <div className="showcase" aria-hidden="true" data-nosnippet="">
     <div className="sample-paper">
       <div className="sample-name">Atharva Patil</div>
       <div className="sample-contact">Pune, India &nbsp; · &nbsp; atharva@example.com &nbsp; · &nbsp; GitHub</div>
@@ -70,15 +70,33 @@ function SamplePage() {
   </div>
 }
 
-export default function Landing({ children, start, importResume, account, leaving, onLogout, onDelete, openAuth }) {
+export function Brand() {
+  return <div className="brand">
+    <img src="/inkmycv.svg" width="40" height="40" alt="" />
+    <span>InkMy<span className="brand-accent">CV</span></span>
+  </div>
+}
+
+export function ThemeToggle({ dark = false, onClick }) {
+  return <button className="theme-toggle" aria-label="Dark mode" aria-pressed={dark}
+    title={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={onClick}>
+    {dark ? <Sun /> : <Moon />}
+  </button>
+}
+
+export default function Landing({ children, start, importResume, account, leaving, onLogout, onDelete, openAuth, appOrigin, pending }) {
   const loggedIn = Boolean(account)
+  function action(intent, className, label, onClick) {
+    if (appOrigin) return <a className={'app-link ' + className} href={appOrigin + '/#' + intent}>{label}</a>
+    return <button className={className} disabled={pending} onClick={onClick}>{label}</button>
+  }
   return <div className="landing" inert={leaving}>
     <header>
       <nav>
         {children}
         {loggedIn ? <button className="primary" onClick={start}>My résumé</button> : <>
-          <button className="login-button" onClick={() => openAuth('login')}>Log in</button>
-          <button className="primary" onClick={() => openAuth('signup')}>Sign up</button>
+          {action('login', 'login-button', 'Log in', () => openAuth('login'))}
+          {action('signup', 'primary', 'Sign up', () => openAuth('signup'))}
         </>}
         {account && <AccountMenu email={account.email} disabled={leaving} onLogout={onLogout} onDelete={onDelete} />}
       </nav>
@@ -92,14 +110,15 @@ export default function Landing({ children, start, importResume, account, leavin
             ? 'Check your ATS readiness as you write or request an AI review.'
             : 'Sign in for live ATS scoring and optional AI feedback.'}</p>
           <div className="hero-actions">
-            <button className="primary" onClick={loggedIn ? start : () => openAuth('signup')}>
-              {loggedIn ? 'Open my résumé' : 'Build my résumé'} <ArrowRight />
-            </button>
-            {!loggedIn && <button className="guest-action" onClick={start}>Continue as guest</button>}
+            {action('signup', 'primary', <>{loggedIn ? 'Open my résumé' : 'Build my résumé'} <ArrowRight /></>,
+              loggedIn ? start : () => openAuth('signup'))}
+            {!loggedIn && action('builder', 'guest-action', 'Continue as guest', start)}
           </div>
-          <button className="link import-start" onClick={importResume}><FileUp />Import résumé from PDF or DOCX</button>
+          {action('import', 'link import-start', <><FileUp />Import résumé from PDF or DOCX</>, importResume)}
           {!loggedIn && <small>Guest drafts stay in this browser. Sign up to save across devices.</small>}
-          <LandingStats />
+          {pending && <small role="status" data-nosnippet="">Opening InkMyCV…</small>}
+          {appOrigin && <small>The editor may take a minute to wake up.</small>}
+          {!appOrigin && !pending && <LandingStats />}
         </div>
         <SamplePage />
       </div>
@@ -125,7 +144,7 @@ export default function Landing({ children, start, importResume, account, leavin
       <div className="footer-support">
         <span>Made by <a className="footer-author" href="https://github.com/Apoorv404"
           target="_blank" rel="noopener noreferrer" aria-label="Apoorv on GitHub">
-          Apoorv <Github aria-hidden="true" />
+          Apoorv
         </a></span>
         <SupportButton />
       </div>

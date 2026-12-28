@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
+    "build:public": "npm run build -w client -- --mode public",
     "test": "npm test --workspaces",
     "preview": "concurrently -k -n api,web \"npm start -w server\" \"npm run preview -w client\"",
     "start": "npm start -w server"
